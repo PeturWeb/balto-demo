@@ -1,80 +1,295 @@
 <!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Балто, Бургас | Запази час</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f5fbfc;--ink:#0f303a;--brand:#a7e0dc;--on:#0f303a;--accent:#ab2f5c;--onA:#ffffff;--soft:#f6e3ec;--c2:#c9c2f2;--a2:#1f6f86;--display:'Comfortaa'}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:72px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{font:17px/1.6 'Golos Text',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-wrap:break-word}
-::selection{background:var(--accent);color:var(--onA)}img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-underline-offset:3px}
-h1,h2,h3{font-family:var(--display),sans-serif;line-height:1.12;text-wrap:balance;letter-spacing:-.01em}h1{font-size:clamp(2rem,5.2vw,4rem)}h2{font-size:clamp(1.6rem,3.2vw,2.5rem);margin-bottom:24px}h3{font-size:1.15rem;margin-bottom:8px}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}section.wrap{padding-block:88px}
-header{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--on)}header .wrap{display:flex;gap:24px;align-items:center;min-height:64px}
-header strong{font:600 1.15rem var(--display);margin-right:auto}header nav a{margin-left:20px;text-decoration:none}header nav a:hover{text-decoration:underline}
-.btn{display:inline-block;background:var(--accent);color:var(--onA);border:0;border-radius:999px;padding:13px 26px;font:600 1rem 'Golos Text',sans-serif;text-decoration:none;cursor:pointer}.btn:hover{filter:brightness(1.08)}
+<style>:root{--bg:#f5fbfc;--ink:#0f303a;--brand:#a7e0dc;--c2:#c9c2f2;--on:#0f303a;--accent:#ab2f5c;--onA:#ffffff;--a2:#1f6f86;--soft:#f6e3ec;--display:'Comfortaa'}
+/* Inlined by build.js; colours and --display come from each business. No colour layer ever sits on a photo. */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--line:color-mix(in srgb,var(--ink) 15%,transparent);--shadow:0 24px 48px -24px color-mix(in srgb,var(--ink) 55%,transparent);interpolate-size:allow-keywords}
+@property --x{syntax:'<percentage>';inherits:true;initial-value:50%}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;scrollbar-color:var(--a2) var(--bg)}
+body{font:17px/1.6 'Golos Text',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-wrap:break-word;overflow-x:clip}
+::selection{background:var(--accent);color:var(--onA)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-underline-offset:3px}
+ul,ol{list-style:none;padding:0}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.hero{background:var(--brand);color:var(--on)}.hero p{font-size:1.15rem;max-width:46ch;margin:18px 0 28px}.status{font-weight:600}
-.split .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:48px}.split figure{height:min(620px,72vh);border-radius:24px;overflow:hidden}
-.full{position:relative;min-height:min(720px,86vh);display:grid;align-items:end}.full>img{position:absolute;inset:0}.full::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 22%,color-mix(in srgb,var(--brand) 90%,transparent) 62%,var(--brand))}.full .wrap{position:relative;z-index:1;padding-block:200px 48px}
-.full h1{max-width:18ch}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gallery img{aspect-ratio:4/5;border-radius:16px}
-.menu.cols{columns:2 360px;column-gap:56px}.menu>div{break-inside:avoid;margin-bottom:32px}ul{list-style:none;padding:0}
-.menu li,.services li,td,th{border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
-.menu li,.services li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0}.menu b{white-space:nowrap;font-variant-numeric:tabular-nums}
-.services li{font:600 1.35rem var(--display);align-items:center;padding:20px 0}.services button{font:600 .95rem 'Golos Text',sans-serif;background:none;border:2px solid var(--ink);color:var(--ink);border-radius:999px;padding:8px 20px;cursor:pointer}.services button:hover{background:var(--ink);color:var(--bg)}
+h1,h2,h3{font-family:var(--display),sans-serif;line-height:1.12;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,4.2vw,3.5rem)}
+h2{font-size:clamp(1.7rem,3.2vw,2.6rem);margin-bottom:28px}
+h2::after{content:'';display:block;width:72px;height:6px;border-radius:6px;margin-top:14px;background:linear-gradient(90deg,var(--accent),var(--a2))}
+h3{font-size:1.15rem;margin-bottom:12px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section.wrap{padding-block:96px}
+section.wrap.narrow{width:min(820px,100% - 40px)}
+.band{background:var(--soft);padding-block:96px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .note{margin-top:20px;font-size:.92rem;max-width:65ch}
-.band{background:var(--soft);padding-block:88px}.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:grid;gap:4px;font-weight:600;font-size:.92rem}label:has(textarea),label:has([name=pet]),label:has([name=service]),form>.btn,#done{grid-column:1/-1}
-input,select,textarea{width:100%;font:400 1rem 'Golos Text',sans-serif;color:var(--ink);background:#fff;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:10px;padding:11px 12px;min-height:46px;caret-color:var(--accent)}
-#done{background:#fff;border-radius:14px;padding:20px}#done p{margin-bottom:14px;white-space:pre-line}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:left;font-weight:400}td{text-align:right}th,td{padding:10px 8px}tr.today{background:var(--brand);color:var(--on)}tr.today th{font-weight:600}
-iframe{width:100%;height:100%;min-height:380px;border:0;border-radius:16px}
-footer{background:var(--brand);color:var(--on);padding:56px 0 96px}footer p{margin:14px 0}
-.social{display:flex;flex-wrap:wrap;gap:12px}.social a{display:inline-flex;align-items:center;gap:8px;border:1.5px solid currentColor;border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:600}.social a:hover{background:var(--on);color:var(--brand)}
-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dock{display:none}
-@media(max-width:760px){header nav{display:none}.split .wrap,.two{grid-template-columns:1fr;gap:32px}.split figure{height:420px}.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.gallery img{flex:0 0 80%;width:80%;scroll-snap-align:center}section.wrap,.band{padding-block:56px}
-.dock{display:grid;grid-template-columns:auto 1fr;gap:8px;position:fixed;bottom:0;left:0;right:0;padding:10px;background:var(--bg);z-index:6}.dock .btn{text-align:center;white-space:nowrap}.dock .call{background:var(--ink);color:var(--bg)}footer{padding-bottom:120px}}
-@media(max-width:420px){form{grid-template-columns:1fr}header .btn{display:none}}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor}
 
-.hero.split{background:radial-gradient(90% 120% at 100% 0,var(--c2),transparent 60%),radial-gradient(60% 70% at 0 100%,color-mix(in srgb,var(--a2) 55%,transparent),transparent 70%),var(--brand)}
-.full::after{background:linear-gradient(115deg,color-mix(in srgb,var(--c2) 55%,transparent),transparent 60%),linear-gradient(transparent 22%,color-mix(in srgb,var(--brand) 90%,transparent) 62%,var(--brand))}
-header{background:linear-gradient(90deg,var(--brand) 40%,var(--c2))}footer{background:linear-gradient(135deg,var(--brand),var(--c2))}
-h2::after{content:'';display:block;width:72px;height:6px;border-radius:6px;margin-top:12px;background:linear-gradient(90deg,var(--accent),var(--a2))}
-.btn{background:linear-gradient(100deg,var(--accent),color-mix(in srgb,var(--accent) 65%,var(--a2)))}
-.btn,.pill,.social a{position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background-color .2s,color .2s}
-.btn:hover,.pill:hover,.social a:hover{transform:translateY(-3px);box-shadow:0 10px 20px -8px color-mix(in srgb,var(--ink) 55%,transparent)}.btn:active,.pill:active,.social a:active{transform:scale(.95);box-shadow:none}
-.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:currentColor;opacity:.35;pointer-events:none;animation:ripple .6s ease-out forwards}@keyframes ripple{to{transform:scale(14);opacity:0}}
-header nav a{padding:6px 12px;margin-left:4px;border-radius:999px;transition:background .2s}header nav a:hover{text-decoration:none;background:color-mix(in srgb,var(--on) 18%,transparent)}
-.pill,.services .pill{font:600 .95rem 'Golos Text',sans-serif;background:transparent;border:2px solid var(--a2);color:var(--ink);border-radius:999px;padding:9px 20px;cursor:pointer}
-.pill:hover,.pill[aria-pressed=true],.services .pill:hover{background:var(--a2);color:#fff}
+/* header */
+.progress{position:fixed;inset:0 0 auto;height:3px;z-index:20;background:linear-gradient(90deg,var(--accent),var(--a2));transform:scaleX(0);transform-origin:left}
+@supports (animation-timeline:scroll()){.progress{animation:grow linear both;animation-timeline:scroll()}}
+@keyframes grow{to{transform:scaleX(1)}}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(90deg,var(--brand) 45%,var(--c2));color:var(--on);transition:box-shadow .25s ease}
+header.scrolled{box-shadow:var(--shadow)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+header strong{font:600 1.2rem var(--display);margin-right:auto}
+header nav{display:flex;gap:4px}
+header nav a{padding:6px 12px;border-radius:999px;text-decoration:none;font-size:.95rem;transition:background-color .2s ease}
+header nav a.here{background:color-mix(in srgb,var(--on) 17%,transparent)}
+.burger,#navm button{display:none;background:none;border:0;color:inherit;padding:10px;cursor:pointer}
+.burger .ic{width:26px;height:26px}
+#navm{position:fixed;inset:0 0 0 auto;margin:0;height:100%;width:min(300px,82vw);border:0;padding:16px 20px;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);translate:100% 0;transition:translate .35s cubic-bezier(.32,.72,0,1),display .35s allow-discrete,overlay .35s allow-discrete}
+#navm:popover-open{translate:0;display:flex;flex-direction:column}
+@starting-style{#navm:popover-open{translate:100% 0}}
+#navm::backdrop{background:#0007}
+#navm button{display:block;align-self:flex-end}
+#navm a{padding:14px 4px;text-decoration:none;font:600 1.15rem var(--display);border-bottom:1px solid var(--line)}
+
+/* buttons */
+.btn,.pill,.social a{position:relative;overflow:hidden;cursor:pointer;transition:transform .16s var(--ease-out),box-shadow .2s ease,background-color .2s ease,color .2s ease}
+.btn{display:inline-block;background:linear-gradient(100deg,var(--accent),color-mix(in srgb,var(--accent) 82%,var(--a2)));color:var(--onA);border:0;border-radius:999px;padding:13px 26px;font:600 1rem 'Golos Text',sans-serif;text-decoration:none;text-align:center}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;padding:11px 24px}
+.pill{font:600 .95rem 'Golos Text',sans-serif;background:transparent;border:2px solid var(--a2);color:var(--ink);border-radius:999px;padding:9px 20px}
+.pill[aria-pressed=true]{background:var(--a2);color:#fff}
+.btn:active,.pill:active,.social a:active{transform:scale(.97)}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:currentColor;opacity:.3;pointer-events:none;animation:ripple .6s var(--ease-out) forwards}
+@keyframes ripple{to{transform:scale(14);opacity:0}}
+.social{display:flex;flex-wrap:wrap;gap:10px}
+.social a{display:inline-flex;align-items:center;gap:8px;border:1.5px solid color-mix(in srgb,currentColor 55%,transparent);border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:600;font-size:.92rem}
+
+/* hero: text on the colour field, photo beside it and left clean */
+.hero{color:var(--on);background:radial-gradient(70% 90% at 100% 0,var(--c2),transparent 65%),radial-gradient(55% 65% at 0 100%,color-mix(in srgb,var(--a2) 55%,transparent),transparent 70%),var(--brand);overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;min-height:min(820px,calc(100svh - 68px));padding-block:40px}
+.hero.flip .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.hero.flip .stage{order:-1}
+.lead{font-size:1.15rem;max-width:46ch;margin:20px 0 28px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.hero-text>*{animation:rise .7s var(--ease-out) both}
+.hero-text>:nth-child(2){animation-delay:70ms}.hero-text>:nth-child(3){animation-delay:140ms}.hero-text>:nth-child(4){animation-delay:210ms}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.stage{position:relative;padding:40px 28px 52px}
+.slides{position:relative;height:min(600px,66vh);min-height:420px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);animation:unveil .9s var(--ease-in-out) both}
+@keyframes unveil{from{clip-path:inset(0 0 100% 0 round 28px)}to{clip-path:inset(0 0 0 0 round 28px)}}
+.slides img{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease-in-out),transform 5s linear}
+.slides img.on{opacity:1;transform:scale(1.06)}
+@starting-style{.slides img.on{transform:scale(1)}}
+.controls{position:absolute;top:2px;right:28px;display:flex;align-items:center}
+.dot,.pause{background:none;border:0;color:inherit;cursor:pointer;height:34px;min-width:28px;display:grid;place-items:center}
+.dot::before{content:'';width:22px;height:6px;border-radius:6px;background:currentColor;opacity:.4;transition:opacity .2s ease,transform .2s var(--ease-out)}
+.dot{width:34px}.dot[aria-pressed=true]::before{opacity:1;transform:scaleY(1.5)}
+.pause .i-play,.pause.paused .i-pause{display:none}.pause.paused .i-play{display:block}
+.floats{display:contents}
+.float{position:absolute;z-index:2;display:flex;align-items:center;gap:12px;max-width:250px;padding:12px 18px 12px 12px;border-radius:18px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 18px 36px -16px #0008;animation:pop .5s var(--ease-out) var(--d) both,bob 6s ease-in-out var(--d) infinite}
+.stage.still .float,.float:hover{animation-play-state:paused}
+.float b{display:block;line-height:1.25}.float small{display:block;font-size:.82rem;line-height:1.35}
+.f-open{top:12px;left:0}
+.f-rate{bottom:10px;left:0;animation-duration:.5s,7s}
+.f-place{bottom:34px;right:0;animation-duration:.5s,8s}
+@keyframes pop{from{opacity:0;scale:.95}}
+@keyframes bob{50%{translate:0 -9px}}
+.badge{position:relative;display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:12px;background:var(--soft);color:var(--a2)}
+.pulse{display:none;position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#1f9d55}
+.open .pulse{display:block}
+.pulse::after{content:'';position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 1.8s var(--ease-out) infinite}
+@keyframes ping{to{transform:scale(2.6);opacity:0}}
+
+/* menu */
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.dishes[hidden]{display:none}
-.dishes li{padding:18px 20px;border-radius:16px;background:var(--soft);font-weight:600;transition:transform .2s,background-color .2s,color .2s}.dishes li:hover{transform:translateY(-4px);background:var(--c2);color:var(--on)}
-.kardamon .dishes li:hover,.balto .dishes li:hover{color:var(--ink)}
-.events{margin-top:48px}.events li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}.events b{min-width:92px;color:var(--a2)}
-.ba{position:relative;aspect-ratio:1184/588;border-radius:24px;overflow:hidden;background:var(--ink)}.ba img{position:absolute;inset:0}.ba .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.ba i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}.ba i::after{content:'↔';position:absolute;top:50%;left:50%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--onA);display:grid;place-items:center;font-style:normal}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}.ba:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
-.tag{position:absolute;bottom:12px;padding:4px 12px;border-radius:999px;background:#000a;color:#fff;font-weight:600;font-size:.85rem;pointer-events:none}.tag.l{left:12px}.tag.r{right:12px}
-.shot{border:0;padding:0;background:none;border-radius:16px;overflow:hidden;cursor:zoom-in}.shot img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.shot:hover img{transform:scale(1.07)}
-dialog{margin:auto;border:0;border-radius:20px;padding:16px;background:var(--bg);color:var(--ink);max-width:min(92vw,900px)}dialog::backdrop{background:#000c}dialog img{max-height:72vh;width:auto;max-width:100%;margin:auto;object-fit:contain}dialog .tabs{justify-content:center;margin:14px 0 0}
-fieldset,.quick,.guests{grid-column:1/-1;border:0;padding:0;min-width:0}legend{font-weight:600;font-size:.92rem;margin-bottom:6px}.quick{display:flex;gap:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:block;position:relative}.chip input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.chip span{display:block;padding:9px 14px;border-radius:12px;background:#fff;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);cursor:pointer;font-variant-numeric:tabular-nums;transition:transform .2s,background-color .2s}
-.chip span:hover{transform:translateY(-2px);border-color:var(--a2)}.chip input:checked+span{background:var(--a2);color:#fff;border-color:var(--a2)}.chip input:focus-visible+span{outline:3px solid var(--accent)}
-.stepper{display:flex;gap:8px;margin-top:4px}.stepper input{width:90px;text-align:center}.stepper button{width:46px;border-radius:12px;border:0;background:var(--a2);color:#fff;font-size:1.4rem;cursor:pointer;transition:transform .15s}.stepper button:active{transform:scale(.9)}
-#top{position:fixed;right:16px;bottom:16px;z-index:7;background:var(--bg);opacity:0;visibility:hidden}#top.on{opacity:1;visibility:visible}#top:hover{background:var(--a2)}@media(max-width:760px){#top{bottom:80px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body class="balto">
-<header><div class="wrap"><strong>Балто</strong><nav aria-label="Основно меню"><a href="#menu">Услуги</a><a href="#gallery">Снимки</a><a href="#visit">Работно време</a></nav><a class="btn" href="#book">Запази час</a></div></header>
-<main>
-<div class="hero split"><div class="wrap"><div><h1>Груминг и СПА за вашия любимец</h1><p>Подстригване, къпане и грижа за козината в кв. Изгрев, бл. 114.</p><p class="status"><span id="status"></span> 4,7 от 5 в Google (30 ревюта)</p><p><a class="btn" href="#book">Запази час</a></p><div class="social"><a href="https://www.facebook.com/balto.grooming.studio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg>Facebook</a><a href="viber://chat?number=%2B359898557859"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C7 2.8 17 2.8 20 5.5s2.5 9.5 0 11.500-6 2-9 2L7 22v-4c-4-1.500-5-9.500-3-12.500z"/><path d="M9 8c0 4 3 7 7 7"/></svg>Viber</a><a href="tel:+359898557859"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>089 855 7859</a></div></div><figure><img src="img/01-pomeran.jpg" alt="Померан след груминг" ></figure></div></div>
+.menu-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:56px;align-items:start}
+.menu-grid .tabs{margin-top:0}
+.dishes li{display:flex;align-items:center;gap:14px;padding:17px 4px;border-bottom:1px solid var(--line);font:600 1.1rem var(--display);animation:rise .3s var(--ease-out) calc(var(--i) * 45ms) both}
+.dishes li::before{content:'';width:10px;height:10px;flex:none;border-radius:3px;background:var(--accent);transition:transform .2s var(--ease-out),background-color .2s ease}
+.side{position:sticky;top:96px}
+.side img{aspect-ratio:4/5;border-radius:24px;height:auto}
+.side figcaption{font-size:.9rem;margin-top:10px}
+.events{margin-top:64px}
+.events ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.events li{display:flex;flex-direction:column;gap:4px;padding:20px;border-radius:18px;background:var(--soft)}
+.events b{font:600 1.3rem var(--display);color:var(--a2)}
 
-<section id="gallery" class="wrap" aria-label="Снимки"><h2>Снимки</h2><div class="gallery"><button type="button" class="shot" aria-label="Увеличи: Померан след груминг"><img src="img/01-pomeran.jpg" alt="Померан след груминг" loading="lazy"></button><button type="button" class="shot" aria-label="Увеличи: Ши тцу с розова панделка"><img src="img/02-shi-tzu.jpg" alt="Ши тцу с розова панделка" loading="lazy"></button><button type="button" class="shot" aria-label="Увеличи: Мопс с розова кърпа"><img src="img/03-mops.jpg" alt="Мопс с розова кърпа" loading="lazy"></button></div></section>
-<dialog id="box"><img alt=""><div class="tabs"><button type="button" class="pill" data-move="-1">Предишна</button><button type="button" class="pill" data-move="1">Следваща</button><button type="button" class="pill" data-close>Затвори</button></div></dialog>
-<section id="ba" class="band"><div class="wrap"><h2>Преди и след</h2><div class="ba" style="--x:50%"><img src="img/sled.jpg" alt="Куче след груминг"><img class="before" src="img/pred.jpg" alt="Същото куче преди груминг"><span class="tag l">Преди</span><span class="tag r">След</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Плъзнете за сравнение преди и след"></div><div class="tabs"><button type="button" class="pill" data-x="100">Покажи преди</button><button type="button" class="pill" data-x="50">Наполовина</button><button type="button" class="pill" data-x="0">Покажи след</button></div><p class="note">Илюстративна снимка, не е от салона: <a href="https://commons.wikimedia.org/wiki/File:Shihitzu.jpg" target="_blank" rel="noopener">Peymanpetgrooming</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, изрязана.</p></div></section>
-<section id="menu" class="wrap"><h2>Услуги</h2><ul class="services"><li><span>Цялостен груминг</span><button type="button" class="pill" data-service="Цялостен груминг">Избери</button></li><li><span>Хигиенен груминг</span><button type="button" class="pill" data-service="Хигиенен груминг">Избери</button></li><li><span>Озонотерапия (лечебна)</span><button type="button" class="pill" data-service="Озонотерапия (лечебна)">Избери</button></li></ul><p class="note">Цената зависи от породата и се уточнява при записване. При неявяване или отмяна под 24 часа преди часа се начислява 100% от услугата.</p></section>
-<section id="book" class="band"><div class="wrap two"><div><h2>Запази час</h2><p>Изберете ден и час в работното време. Заявката се подготвя като SMS до <a href="tel:+359898557859">089 855 7859</a> и важи след потвърждение.</p><p><a href="https://balto.groomly.org/booking" target="_blank" rel="noopener">Онлайн календарът на салона</a></p></div>
-<form id="f">
+/* before / after */
+.ba{position:relative;aspect-ratio:1184/588;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.ba img{position:absolute;inset:0}
+.ba .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.ba i b{position:absolute;top:50%;left:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--onA);display:grid;place-items:center}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.ba:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.tag{position:absolute;bottom:12px;padding:4px 12px;border-radius:999px;background:#fff;color:#111;font-weight:600;font-size:.85rem;pointer-events:none}
+.tag.l{left:12px}.tag.r{right:12px}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.services li{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:28px;padding:28px;border-radius:22px;background:var(--soft);font:600 1.3rem var(--display);transition:transform .25s var(--ease-out),opacity .6s var(--ease-out),box-shadow .25s ease}
+.services li:has([aria-pressed=true]){box-shadow:inset 0 0 0 3px var(--a2)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:260px 260px;gap:16px}
+.shot{border:0;padding:0;background:none;border-radius:20px;overflow:hidden;cursor:zoom-in;min-height:0}
+.shot:first-child{grid-row:span 2}
+.shot img{transition:transform .5s var(--ease-out),clip-path .8s var(--ease-in-out);transition-delay:var(--d,0ms);clip-path:inset(0 0 0 0)}
+dialog{margin:auto;border:0;border-radius:22px;padding:16px;background:var(--bg);color:var(--ink);max-width:min(92vw,900px);opacity:0;scale:.96;transition:opacity .25s var(--ease-out),scale .25s var(--ease-out),display .25s allow-discrete,overlay .25s allow-discrete}
+dialog[open]{opacity:1;scale:1}
+@starting-style{dialog[open]{opacity:0;scale:.96}}
+dialog::backdrop{background:#000d}
+dialog img{max-height:72vh;width:auto;max-width:100%;margin:auto;object-fit:contain}
+dialog .tabs{justify-content:center;margin:14px 0 0}
+
+/* booking */
+.steps{counter-reset:s;margin-bottom:24px}
+.steps li{counter-increment:s;position:relative;padding:0 0 26px 62px}
+.steps li b{display:block;font-size:1.05rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--a2);color:#fff;font-weight:600}
+.steps li:not(:last-child)::after{content:'';position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--bg);padding:28px;border-radius:26px;box-shadow:var(--shadow);min-width:0}
+label{display:grid;gap:4px;font-weight:600;font-size:.92rem}
+label:has(textarea),label:has([name=pet]),label:has([name=service]),form>.btn,#done,fieldset,.quick,.guests{grid-column:1/-1}
+input,select,textarea{width:100%;min-width:0;font:400 1rem 'Golos Text',sans-serif;color:var(--ink);background:#fff;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:12px;padding:11px 12px;min-height:46px;caret-color:var(--accent)}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:600;font-size:.92rem;margin-bottom:6px}
+.quick{display:flex;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:block;position:relative;animation:pop .2s var(--ease-out) calc(var(--i) * 12ms) both}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chip span{display:block;padding:9px 13px;border-radius:12px;background:#fff;border:1px solid var(--line);cursor:pointer;font-variant-numeric:tabular-nums;transition:transform .16s var(--ease-out),background-color .2s ease}
+.chip input:checked+span{background:var(--a2);color:#fff;border-color:var(--a2)}
+.chip input:focus-visible+span{outline:3px solid var(--accent)}
+.stepper{display:flex;gap:8px;margin-top:4px}
+.stepper input{width:90px;text-align:center}
+.stepper button{width:46px;border-radius:12px;border:0;background:var(--a2);color:#fff;font-size:1.4rem;cursor:pointer;transition:transform .16s var(--ease-out)}
+.stepper button:active,.chip span:active{transform:scale(.94)}
+#done{background:var(--soft);border-radius:16px;padding:20px;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+@starting-style{#done{opacity:0;transform:scale(.96)}}
+#done p{margin-bottom:14px;white-space:pre-line}
+
+/* questions */
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;font:600 1.1rem var(--display);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span{position:relative;width:16px;height:16px;flex:none}
+summary span::before,summary span::after{content:'';position:absolute;left:0;top:7px;width:16px;height:2px;border-radius:2px;background:var(--a2);transition:transform .25s var(--ease-out)}
+summary span::after{transform:rotate(90deg)}
+details[open] summary span::after{transform:rotate(0)}
+details p{padding-bottom:22px;max-width:65ch}
+details::details-content{height:0;overflow:clip;transition:height .25s var(--ease-out),content-visibility .25s allow-discrete}
+details[open]::details-content{height:auto}
+
+/* hours, map, footer */
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:400}td{text-align:right}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line)}
+tr.today{background:var(--brand);color:var(--on)}tr.today th{font-weight:600}
+.addr{margin-bottom:16px}
+iframe{width:100%;height:100%;min-height:380px;border:0;border-radius:20px}
+footer{background:linear-gradient(135deg,var(--brand),var(--c2));color:var(--on);padding:64px 0 40px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:40px}
+footer strong{display:block;font:600 1.4rem var(--display);margin-bottom:12px}
+footer .note{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--on) 25%,transparent);padding-top:20px;margin:0;max-width:none}
+#top{position:fixed;right:16px;bottom:16px;z-index:8;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s,transform .16s var(--ease-out)}
+#top.on{opacity:1;visibility:visible}
+.dock{display:none}
+
+/* reveal once on scroll; classes are added by JS, so content is visible without it */
+[data-reveal]:not(.services li){transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transition-delay:var(--d,0ms)}
+[data-reveal].pre{opacity:0;transform:translateY(28px)}
+[data-reveal=wipe].pre{opacity:1;transform:none}
+[data-reveal=wipe].pre img{clip-path:inset(0 0 100% 0)}
+.side[data-reveal] img{transition:clip-path .8s var(--ease-in-out);clip-path:inset(0 0 0 0)}
+.side[data-reveal].pre img{clip-path:inset(0 0 100% 0)}
+.side[data-reveal].pre figcaption{opacity:0}
+
+/* hover only where there is a pointer that can hover */
+@media (hover:hover) and (pointer:fine){
+  .btn:hover,.pill:hover,.social a:hover{transform:translateY(-3px);box-shadow:0 12px 22px -10px color-mix(in srgb,var(--ink) 65%,transparent)}
+  .btn:active,.pill:active,.social a:active{transform:scale(.97)}
+  .pill:hover{background:var(--a2);color:#fff}
+  .social a:hover{background:var(--on);color:var(--brand)}
+  header nav a:hover{background:color-mix(in srgb,var(--on) 17%,transparent)}
+  .dishes li:hover::before{transform:rotate(45deg) scale(1.4);background:var(--a2)}
+  .services li:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .shot:hover img{transform:scale(1.06);transition-delay:0ms}
+  .chip span:hover{transform:translateY(-2px);border-color:var(--a2)}
+}
+
+@media (max-width:900px){
+  header nav{display:none}.burger{display:block}
+  .hero .wrap,.hero.flip .wrap{grid-template-columns:1fr;gap:28px;min-height:0;padding-block:36px}
+  .hero .stage{order:-1}
+  .hero .wrap,.hero.flip .wrap{padding-top:12px}
+  .stage{padding:34px 0 0}
+  .slides{height:min(420px,40vh);min-height:240px}
+  .controls{right:0;top:-4px}
+  .floats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-26px 10px 0;position:relative}
+  .float{position:static;max-width:none}
+  .f-place{grid-column:1/-1}
+  .two,.menu-grid,footer .wrap{grid-template-columns:1fr;gap:36px}
+  .side{position:static}.side img{aspect-ratio:4/3}
+  section.wrap,.band{padding-block:64px}
+}
+@media (max-width:760px){
+  .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:340px}
+  .shot{flex:0 0 82%;scroll-snap-align:center}
+  form{padding:20px}
+  .dock{display:grid;grid-template-columns:auto 1fr;gap:8px;position:fixed;bottom:0;left:0;right:0;padding:10px;background:var(--bg);z-index:9;box-shadow:var(--shadow)}
+  .dock .btn{white-space:nowrap}.dock .call{background:var(--ink);color:var(--bg)}
+  footer{padding-bottom:110px}
+  #top{bottom:80px}
+}
+@media (max-width:480px){
+  form{grid-template-columns:1fr}
+  header .btn{display:none}
+  .floats{gap:8px;margin-inline:6px}
+  .float{gap:8px;padding:9px;font-size:.88rem}
+  .float .badge{width:32px;height:32px}
+  .float small{font-size:.78rem}
+}
+
+/* calmer version: fades stay, movement goes */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .float,.slides,.pulse::after,.dishes li,.chip,.hero-text>*{animation:none}
+  .progress{display:none}
+  .slides img{transition:opacity .9s ease}.slides img.on{transform:none}
+  [data-reveal].pre{transform:none}
+  [data-reveal=wipe].pre img,.side[data-reveal].pre img{clip-path:none}
+  .btn:hover,.pill:hover,.social a:hover,.services li:hover,.shot:hover img{transform:none}
+  #navm,dialog{transition:none}
+}
+</style></head><body class="balto">
+<div class="progress" aria-hidden="true"></div>
+<header><div class="wrap"><strong>Балто</strong><nav aria-label="Основно меню"><a href="#menu">Услуги</a><a href="#ba">Преди и след</a><a href="#gallery">Снимки</a><a href="#faq">Въпроси</a><a href="#visit">Работно време</a></nav><a class="btn" href="#book">Запази час</a><button type="button" class="burger" popovertarget="navm" aria-label="Меню"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<nav id="navm" popover aria-label="Меню за телефон"><button type="button" popovertarget="navm" popovertargetaction="hide" aria-label="Затвори"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><a href="#menu">Услуги</a><a href="#ba">Преди и след</a><a href="#gallery">Снимки</a><a href="#faq">Въпроси</a><a href="#visit">Работно време</a></nav>
+<main>
+<div class="hero flip"><div class="wrap">
+<div class="hero-text">
+<h1>Груминг и СПА за вашия любимец</h1>
+<p class="lead">Подстригване, къпане и грижа за козината в кв. Изгрев, бл. 114.</p>
+<div class="actions"><a class="btn" href="#book">Запази час</a><a class="btn ghost" href="#menu">Вижте услугите</a></div>
+<div class="social"><a href="https://www.facebook.com/balto.grooming.studio/" target="_blank" rel="noopener"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg>Facebook</a><a href="viber://chat?number=%2B359898557859"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C7 2.8 17 2.8 20 5.5s2.500 9 0 11.500-6 2-9 2L7 22v-4c-4-1.500-5-9.500-3-12.500z"/><path d="M9 8c0 4 3 7 7 7"/></svg>Viber</a><a href="tel:+359898557859"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>089 855 7859</a></div>
+</div>
+<div class="stage">
+<div class="slides"><img src="img/01-pomeran.jpg" alt="Померан след груминг" class="on" fetchpriority="high"><img src="img/02-shi-tzu.jpg" alt="Ши тцу с розова панделка" loading="lazy"><img src="img/03-mops.jpg" alt="Мопс с розова кърпа" loading="lazy"></div>
+<div class="controls"><button type="button" class="dot" data-slide="0" aria-label="Снимка 1: Померан след груминг" aria-pressed="true"></button><button type="button" class="dot" data-slide="1" aria-label="Снимка 2: Ши тцу с розова панделка" aria-pressed="false"></button><button type="button" class="dot" data-slide="2" aria-label="Снимка 3: Мопс с розова кърпа" aria-pressed="false"></button><button type="button" class="pause" aria-label="Спри движението"><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
+<div class="floats">
+<div class="float f-open" style="--d:.5s"><span class="badge"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><i class="pulse"></i></span><div><b id="st">Работно време</b><small id="st-sub">вижте по-долу</small></div></div>
+<a class="float f-rate" style="--d:.65s" href="https://www.google.com/maps/place/data=!4m2!3m1!1s0x40a6932a1235d495:0xb329ffd23e9a1c69" target="_blank" rel="noopener"><span class="badge"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.700 5.700 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.800z"/></svg></span><div><b>4,7 от 5</b><small>30 ревюта в Google</small></div></a>
+<a class="float f-place" style="--d:.8s" href="https://www.google.com/maps/place/data=!4m2!3m1!1s0x40a6932a1235d495:0xb329ffd23e9a1c69" target="_blank" rel="noopener"><span class="badge"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.500-7-11a7 7 0 0 1 14 0c0 5.500-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></span><div><b>Бургас</b><small>ж.к. Изгрев, бл. 114</small></div></a>
+</div>
+</div></div></div>
+<section id="ba" class="band"><div class="wrap"><h2 data-reveal>Преди и след</h2>
+<div class="ba" data-reveal><img src="img/sled.jpg" alt="Куче след груминг"><img class="before" src="img/pred.jpg" alt="Същото куче преди груминг"><span class="tag l">Преди</span><span class="tag r">След</span><i aria-hidden="true"><b><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></svg></b></i><input type="range" min="0" max="100" value="50" aria-label="Плъзнете за сравнение преди и след"></div>
+<div class="tabs"><button type="button" class="pill" data-x="100">Покажи преди</button><button type="button" class="pill" data-x="50">Наполовина</button><button type="button" class="pill" data-x="0">Покажи след</button></div>
+<p class="note">Илюстративна снимка, не е от салона: <a href="https://commons.wikimedia.org/wiki/File:Shihitzu.jpg" target="_blank" rel="noopener">Peymanpetgrooming</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, изрязана.</p></div></section>
+<section id="menu" class="wrap"><h2 data-reveal>Услуги</h2><ul class="services"><li data-reveal style="--d:0ms"><span>Цялостен груминг</span><button type="button" class="pill" data-service="Цялостен груминг">Избери</button></li><li data-reveal style="--d:80ms"><span>Хигиенен груминг</span><button type="button" class="pill" data-service="Хигиенен груминг">Избери</button></li><li data-reveal style="--d:160ms"><span>Озонотерапия (лечебна)</span><button type="button" class="pill" data-service="Озонотерапия (лечебна)">Избери</button></li></ul><p class="note">Цената зависи от породата и се уточнява при записване.</p></section>
+<section id="gallery" class="wrap" aria-label="Снимки"><h2 data-reveal>Снимки</h2><div class="gallery"><button type="button" class="shot" data-reveal="wipe" style="--d:0ms" aria-label="Увеличи: Померан след груминг"><img src="img/01-pomeran.jpg" alt="Померан след груминг" loading="lazy"></button><button type="button" class="shot" data-reveal="wipe" style="--d:120ms" aria-label="Увеличи: Ши тцу с розова панделка"><img src="img/02-shi-tzu.jpg" alt="Ши тцу с розова панделка" loading="lazy"></button><button type="button" class="shot" data-reveal="wipe" style="--d:240ms" aria-label="Увеличи: Мопс с розова кърпа"><img src="img/03-mops.jpg" alt="Мопс с розова кърпа" loading="lazy"></button></div></section>
+<dialog id="box" aria-label="Увеличена снимка"><img alt=""><div class="tabs"><button type="button" class="pill" data-move="-1">Предишна</button><button type="button" class="pill" data-move="1">Следваща</button><button type="button" class="pill" data-close>Затвори</button></div></dialog>
+<section id="book" class="band"><div class="wrap two"><div data-reveal><h2>Запази час</h2>
+<ol class="steps"><li><b>Изберете ден и час</b>Показват се само часове в работното време.</li><li><b>Изпратете готовия SMS</b>Отива до <a href="tel:+359898557859">089 855 7859</a>.</li><li><b>Изчакайте потвърждение</b>Часът важи, след като ви отговорят.</li></ol>
+<p><a href="https://balto.groomly.org/booking" target="_blank" rel="noopener">Онлайн календарът на салона</a></p></div>
+<form id="f" data-reveal style="--d:120ms">
 <label><span>Услуга</span><select name="service"><option>Цялостен груминг</option><option>Хигиенен груминг</option><option>Озонотерапия (лечебна)</option></select></label><label><span>Порода и име на любимеца</span><input name="pet" required></label>
 <label><span>Дата</span><input type="date" name="date" required></label><div class="quick"><button type="button" class="pill" data-day="0">Днес</button><button type="button" class="pill" data-day="1">Утре</button></div><fieldset><legend>Час</legend><div id="times" class="chips"></div></fieldset>
 
@@ -83,41 +298,160 @@ fieldset,.quick,.guests{grid-column:1/-1;border:0;padding:0;min-width:0}legend{f
 <button class="btn">Запази час</button>
 <div id="done" role="status" hidden><p></p><a class="btn" id="sms">Изпрати по SMS</a> <a href="tel:+359898557859">или се обадете</a></div>
 </form></div></section>
-<section id="visit" class="wrap"><div class="two"><div><h2>Работно време</h2><table><tbody><tr data-d="0"><th scope="row">Понеделник</th><td>Затворено</td></tr><tr data-d="1"><th scope="row">Вторник</th><td>10:00 – 18:00</td></tr><tr data-d="2"><th scope="row">Сряда</th><td>10:00 – 18:00</td></tr><tr data-d="3"><th scope="row">Четвъртък</th><td>10:00 – 18:00</td></tr><tr data-d="4"><th scope="row">Петък</th><td>10:00 – 18:00</td></tr><tr data-d="5"><th scope="row">Събота</th><td>10:00 – 18:00</td></tr><tr data-d="6"><th scope="row">Неделя</th><td>Затворено</td></tr></tbody></table><p class="note">За понеделник се обадете: Google Maps и страницата за записване се разминават.</p></div>
-<div><h2>Къде сме</h2><p style="margin-bottom:16px">ж.к. Изгрев, бл. 114, Бургас. <a href="https://www.google.com/maps/place/data=!4m2!3m1!1s0x40a6932a1235d495:0xb329ffd23e9a1c69" target="_blank" rel="noopener">Отвори в Google Maps</a></p><iframe title="Карта: Балто" loading="lazy" src="https://maps.google.com/maps?q=42.5235042,27.4639716&z=16&hl=bg&output=embed"></iframe></div></div></section>
+<section id="faq" class="wrap narrow"><h2 data-reveal>Чести въпроси</h2><details name="faq" data-reveal style="--d:0ms"><summary>Колко струва грумингът?<span aria-hidden="true"></span></summary><p>Зависи от породата и услугата. Уточнява се при записване.</p></details><details name="faq" data-reveal style="--d:70ms"><summary>Какво става, ако не мога да дойда?<span aria-hidden="true"></span></summary><p>При неявяване или отмяна под 24 часа преди часа се начислява 100% от услугата.</p></details><details name="faq" data-reveal style="--d:140ms"><summary>Има ли онлайн записване?<span aria-hidden="true"></span></summary><p>Да, салонът има и онлайн календар. Линкът е до формата за записване.</p></details></section>
+<section id="visit" class="wrap"><div class="two"><div data-reveal><h2>Работно време</h2><table><tbody><tr data-d="0"><th scope="row">Понеделник</th><td>Затворено</td></tr><tr data-d="1"><th scope="row">Вторник</th><td>10:00 – 18:00</td></tr><tr data-d="2"><th scope="row">Сряда</th><td>10:00 – 18:00</td></tr><tr data-d="3"><th scope="row">Четвъртък</th><td>10:00 – 18:00</td></tr><tr data-d="4"><th scope="row">Петък</th><td>10:00 – 18:00</td></tr><tr data-d="5"><th scope="row">Събота</th><td>10:00 – 18:00</td></tr><tr data-d="6"><th scope="row">Неделя</th><td>Затворено</td></tr></tbody></table><p class="note">За понеделник се обадете: Google Maps и страницата за записване се разминават.</p></div>
+<div data-reveal style="--d:120ms"><h2>Къде сме</h2><p class="addr">ж.к. Изгрев, бл. 114, Бургас. <a href="https://www.google.com/maps/place/data=!4m2!3m1!1s0x40a6932a1235d495:0xb329ffd23e9a1c69" target="_blank" rel="noopener">Отвори в Google Maps</a></p><iframe title="Карта: Балто" loading="lazy" src="https://maps.google.com/maps?q=42.5235042,27.4639716&z=16&hl=bg&output=embed"></iframe></div></div></section>
 </main>
-<footer><div class="wrap"><h2>Груминг студио и СПА „Балто“</h2><div class="social"><a href="https://www.facebook.com/balto.grooming.studio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg>Facebook</a><a href="viber://chat?number=%2B359898557859"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C7 2.8 17 2.8 20 5.5s2.5 9.5 0 11.500-6 2-9 2L7 22v-4c-4-1.500-5-9.500-3-12.500z"/><path d="M9 8c0 4 3 7 7 7"/></svg>Viber</a><a href="tel:+359898557859"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>089 855 7859</a></div><p>ж.к. Изгрев, бл. 114, Бургас</p><p class="note">Демо сайт.</p></div></footer>
+<footer><div class="wrap"><div><strong>Груминг студио и СПА „Балто“</strong><p>Подстригване, къпане и грижа за козината в кв. Изгрев, бл. 114.</p></div><div><h3>Контакти</h3><p>ж.к. Изгрев, бл. 114, Бургас</p><p><a href="tel:+359898557859">089 855 7859</a></p></div><div><h3>Последвайте ни</h3><div class="social"><a href="https://www.facebook.com/balto.grooming.studio/" target="_blank" rel="noopener"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg>Facebook</a><a href="viber://chat?number=%2B359898557859"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C7 2.8 17 2.8 20 5.5s2.500 9 0 11.500-6 2-9 2L7 22v-4c-4-1.500-5-9.500-3-12.500z"/><path d="M9 8c0 4 3 7 7 7"/></svg>Viber</a><a href="tel:+359898557859"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>089 855 7859</a></div></div><p class="note">Демо сайт.</p></div></footer>
 <button type="button" id="top" class="pill">Нагоре</button>
 <div class="dock"><a class="btn call" href="tel:+359898557859">Обади се</a><a class="btn" href="#book">Запази час</a></div>
-<script>
-function slots(range, before, after = -1) {
+<script>function slots(range, before, after = -1) {
   if (!range) return [];
   const [a, b] = range.split('-').map(t => +t.slice(0, 2) * 60 + +t.slice(3));
   const end = Math.min((b <= a ? b + 1440 : b) - before, 1410), out = [];
   for (let m = a; m <= end; m += 30) if (m > after) out.push(String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
   return out;
 }
-const H=["","10:00-18:00","10:00-18:00","10:00-18:00","10:00-18:00","10:00-18:00",""],BEFORE=90,f=document.getElementById('f'),done=document.getElementById('done');
-// the venue's clock, not the visitor's
-const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Sofia'})),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),day=(now.getDay()+6)%7,min=now.getHours()*60+now.getMinutes();
-document.querySelector('[data-d="'+day+'"]').className='today';
-const mins=t=>+t.slice(0,2)*60+ +t.slice(3),openNow=(r,m)=>{if(!r)return false;const[a,z]=r.split('-').map(mins);return m>=a&&m<(z<=a?z+1440:z)};
-document.getElementById('status').textContent=(openNow(H[day],min)||openNow(H[(day+6)%7],min+1440)?'Отворено сега.':'Затворено в момента.');
-function fill(){const d=new Date(f.date.value+'T12:00'),today=f.date.value===iso(now),s=f.date.value?slots(H[(d.getDay()+6)%7],BEFORE,today?min:-1):[];
-const box=document.getElementById('times');box.innerHTML=s.length?s.map((t,i)=>'<label class="chip"><input type="radio" name="time" value="'+t+'"'+(i?'':' required')+'><span>'+t+'</span></label>').join(''):'<p>'+(f.date.value?'Няма свободни часове, изберете друг ден.':'Първо изберете дата.')+'</p>';}
-document.querySelectorAll('[data-day]').forEach(x=>x.onclick=()=>{const d=new Date(now);d.setDate(d.getDate()+ +x.dataset.day);f.date.value=iso(d);done.hidden=true;fill()});
-document.querySelectorAll('[data-step]').forEach(x=>x.onclick=()=>{f.guests.stepUp(+x.dataset.step);done.hidden=true});
-f.date.min=iso(now);f.date.addEventListener('input',fill);fill();
-f.addEventListener('input',()=>done.hidden=true);
-f.addEventListener('submit',e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));if(!v.time)return;
-const text=["Запазване на час",v.service,v.pet,v.date.split('-').reverse().join('.')+' в '+v.time,v.guests&&v.guests+' гости',v.name+', '+v.phone,v.note].filter(Boolean).join('\n');
-done.querySelector('p').textContent='Заявката още не е изпратена.\n'+text;document.getElementById('sms').href='sms:+359898557859?&body='+encodeURIComponent(text);done.hidden=false;done.scrollIntoView({block:'nearest'});});
-document.querySelectorAll('[data-service]').forEach(x=>x.onclick=()=>{f.service.value=x.dataset.service;done.hidden=true;document.getElementById('book').scrollIntoView()});
-document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(y=>y.setAttribute('aria-pressed',y===x));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==x.dataset.tab)});
-const ba=document.querySelector('.ba');if(ba){const r=ba.querySelector('input'),set=v=>{ba.style.setProperty('--x',v+'%');r.value=v};r.oninput=()=>set(r.value);document.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>set(x.dataset.x))}
-const box=document.getElementById('box'),shots=[...document.querySelectorAll('.shot img')];let at=0;const show=i=>{at=(i+shots.length)%shots.length;box.querySelector('img').src=shots[at].src;box.querySelector('img').alt=shots[at].alt};
-document.querySelectorAll('.shot').forEach((x,i)=>x.onclick=()=>{show(i);box.showModal()});box.querySelectorAll('[data-move]').forEach(x=>x.onclick=()=>show(at+ +x.dataset.move));box.querySelector('[data-close]').onclick=()=>box.close();box.onclick=e=>{if(e.target===box)box.close()};
-const top_=document.getElementById('top');top_.onclick=()=>scrollTo({top:0});addEventListener('scroll',()=>top_.classList.toggle('on',scrollY>600),{passive:true});
-// ripple from the point that was pressed
-addEventListener('pointerdown',e=>{const x=e.target.closest('.btn,.pill,.social a');if(!x||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=x.getBoundingClientRect(),o=document.createElement('span');o.className='ripple';o.style.left=e.clientX-r.left+'px';o.style.top=e.clientY-r.top+'px';x.append(o);setTimeout(()=>o.remove(),600)});
+function status(days, min) {
+  const span = r => { const [a, z] = r.split('-').map(t => +t.slice(0, 2) * 60 + +t.slice(3)); return [a, z <= a ? z + 1440 : z]; };
+  const [y, t] = days;
+  if (y && min + 1440 < span(y)[1]) return { open: true, at: y.split('-')[1] };
+  if (t && min >= span(t)[0] && min < span(t)[1]) return { open: true, at: t.split('-')[1] };
+  if (t && min < span(t)[0]) return { open: false, in: 0, at: t.split('-')[0] };
+  const i = days.findIndex((r, n) => n > 1 && r);
+  return { open: false, in: i - 1, at: i < 0 ? '' : days[i].split('-')[0] };
+}
+const CFG={"hours":["","10:00-18:00","10:00-18:00","10:00-18:00","10:00-18:00","10:00-18:00",""],"special":{},"before":90,"what":"Запазване на час","sms":"+359898557859"};
+// Inlined by build.js after slots(), status() and CFG.
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- the venue's clock, not the visitor's ---- */
+const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Sofia' }));
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const plus = n => { const d = new Date(now); d.setDate(d.getDate() + n); return d; };
+const rangeOn = d => CFG.special[iso(d)] ?? CFG.hours[(d.getDay() + 6) % 7];
+const today = (now.getDay() + 6) % 7, min = now.getHours() * 60 + now.getMinutes();
+
+$('[data-d="' + today + '"]').className = 'today';
+const st = status([-1, 0, 1, 2, 3, 4, 5, 6].map(n => rangeOn(plus(n))), min);
+const when = st.in === 0 ? 'днес' : st.in === 1 ? 'утре' : plus(st.in).toLocaleDateString('bg-BG', { weekday: 'long' });
+$('#st').textContent = st.open ? 'Отворено сега' : 'Затворено';
+$('#st-sub').textContent = st.open ? 'до ' + st.at : 'отваря ' + when + ' в ' + st.at;
+$('.f-open').classList.toggle('open', st.open);
+
+$$('.events li').forEach(li => li.hidden = li.dataset.until < iso(now));
+if ($('.events') && !$('.events li:not([hidden])')) $('.events').hidden = true;
+
+/* ---- hero slideshow ---- */
+const slides = $$('.slides img'), dots = $$('.dot'), pause = $('.pause'), stage = $('.stage');
+let slide = 0, paused = still, held = false;
+const go = i => {
+  slide = (i + slides.length) % slides.length;
+  slides.forEach((s, n) => { s.loading = 'eager'; s.classList.toggle('on', n === slide); });
+  dots.forEach((d, n) => d.setAttribute('aria-pressed', n === slide));
+};
+const showPaused = () => { pause.classList.toggle('paused', paused); stage.classList.toggle('still', paused); pause.setAttribute('aria-label', paused ? 'Пусни движението' : 'Спри движението'); };
+showPaused();
+dots.forEach((d, i) => d.onclick = () => go(i));
+pause.onclick = () => { paused = !paused; showPaused(); };
+stage.addEventListener('pointerenter', e => held = e.pointerType === 'mouse');
+stage.addEventListener('pointerleave', () => held = false);
+setInterval(() => { if (!paused && !held && !document.hidden) go(slide + 1); }, 5000);
+
+/* ---- booking ---- */
+const f = $('#f'), done = $('#done'), box = $('#times');
+function fill() {
+  const d = new Date(f.date.value + 'T12:00');
+  const s = f.date.value ? slots(rangeOn(d), CFG.before, f.date.value === iso(now) ? min : -1) : [];
+  box.innerHTML = s.length
+    ? s.map((t, i) => '<label class="chip" style="--i:' + i + '"><input type="radio" name="time" value="' + t + '"' + (i ? '' : ' required') + '><span>' + t + '</span></label>').join('')
+    : '<p>' + (f.date.value ? 'Няма свободни часове, изберете друг ден.' : 'Първо изберете дата.') + '</p>';
+}
+$$('[data-day]').forEach(x => x.onclick = () => { f.date.value = iso(plus(+x.dataset.day)); done.hidden = true; fill(); });
+$$('[data-step]').forEach(x => x.onclick = () => { f.guests.stepUp(+x.dataset.step); done.hidden = true; });
+f.date.min = iso(now);
+f.date.addEventListener('input', fill);
+fill();
+f.addEventListener('input', () => done.hidden = true);
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(f));
+  if (!v.time) { f.date.focus(); return; }
+  const text = [CFG.what, v.service, v.pet, v.date.split('-').reverse().join('.') + ' в ' + v.time, v.guests && v.guests + ' гости', v.name + ', ' + v.phone, v.note].filter(Boolean).join('\n');
+  $('p', done).textContent = 'Заявката още не е изпратена.\n' + text;
+  $('#sms').href = 'sms:' + CFG.sms + '?&body=' + encodeURIComponent(text);
+  done.hidden = false;
+  done.scrollIntoView({ block: 'nearest' });
+});
+$$('[data-service]').forEach(x => x.onclick = () => {
+  f.service.value = x.dataset.service;
+  $$('[data-service]').forEach(y => y.setAttribute('aria-pressed', y === x));
+  done.hidden = true;
+  $('#book').scrollIntoView();
+});
+
+/* ---- menu tabs ---- */
+$$('[data-tab]').forEach(x => x.onclick = () => {
+  $$('[data-tab]').forEach(y => y.setAttribute('aria-pressed', y === x));
+  $$('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== x.dataset.tab);
+});
+
+/* ---- before / after ---- */
+const ba = $('.ba');
+if (ba) {
+  const range = $('input', ba);
+  let sweep;
+  const set = v => { sweep?.cancel(); ba.style.setProperty('--x', v + '%'); range.value = v; };
+  range.oninput = () => set(range.value);
+  ba.addEventListener('pointerdown', () => sweep?.cancel());
+  $$('[data-x]').forEach(x => x.onclick = () => set(x.dataset.x));
+  // one demonstration sweep, so the visitor sees that the line moves
+  if (!still) new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    sweep = ba.animate([{ '--x': '50%' }, { '--x': '88%' }, { '--x': '16%' }, { '--x': '50%' }], { duration: 2400, delay: 300, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' });
+  }, { threshold: .7 }).observe(ba);
+}
+
+/* ---- lightbox ---- */
+const lb = $('#box'), shots = $$('.shot img');
+let at = 0;
+const show = i => { at = (i + shots.length) % shots.length; $('img', lb).src = shots[at].src; $('img', lb).alt = shots[at].alt; };
+$$('.shot').forEach((x, i) => x.onclick = () => { show(i); lb.showModal(); });
+$$('[data-move]', lb).forEach(x => x.onclick = () => show(at + +x.dataset.move));
+$('[data-close]', lb).onclick = () => lb.close();
+lb.onclick = e => { if (e.target === lb) lb.close(); };
+
+/* ---- scroll: reveal once, mark the current section, back to top ---- */
+const reveal = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+  if (!isIntersecting) return;
+  reveal.unobserve(target);
+  target.classList.remove('pre');
+  setTimeout(() => target.removeAttribute('data-reveal'), 1500); // so its delay stops affecting hover
+}), { rootMargin: '0px 0px -8% 0px' });
+$$('[data-reveal]').filter(el => el.getBoundingClientRect().top > innerHeight * .92).forEach(el => { el.classList.add('pre'); reveal.observe(el); });
+
+const navLinks = $$('header nav a');
+const spy = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('here', a.hash === '#' + e.target.id));
+}), { rootMargin: '-40% 0px -55% 0px' });
+$$('main section[id], .hero').forEach(s => spy.observe(s));
+
+$$('#navm a').forEach(a => a.onclick = () => $('#navm').hidePopover());
+const top_ = $('#top');
+top_.onclick = () => scrollTo({ top: 0 });
+addEventListener('scroll', () => { top_.classList.toggle('on', scrollY > 700); $('header').classList.toggle('scrolled', scrollY > 10); }, { passive: true });
+
+/* ---- ripple from the point that was pressed ---- */
+addEventListener('pointerdown', e => {
+  const x = e.target.closest('.btn,.pill,.social a');
+  if (!x || still) return;
+  const r = x.getBoundingClientRect(), o = document.createElement('span');
+  o.className = 'ripple';
+  o.style.left = e.clientX - r.left + 'px';
+  o.style.top = e.clientY - r.top + 'px';
+  x.append(o);
+  setTimeout(() => o.remove(), 600);
+});
 </script></body></html>
